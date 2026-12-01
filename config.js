@@ -25,5 +25,8 @@ window.SOFI = {
   hours: "с 9:00 до 21:00",
   address: "Нижний Новгород, Большая Покровская, 71А, 3 этаж",
   mapUrl: "https://yandex.ru/maps/org/sofi/1091689280?si=3yv9qwzgn5ad5eufneq0ejkxfc",
-  reviewsUrl: "https://yandex.ru/maps/org/sofi/1091689280/reviews/"
+  reviewsUrl: "https://yandex.ru/maps/org/sofi/1091689280/reviews/",
+
+  // Ссылка «войти как администратор» внизу сайта — админка Pages CMS (вход через GitHub)
+  adminUrl: "https://app.pagescms.org/"
 };

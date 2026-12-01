@@ -1,0 +1,20 @@
+[
+  {
+    "id": "cosmo",
+    "title": "Косметология врачебная и эстетическая",
+    "featured": false,
+    "options": ["Уход за лицом", "Химический пилинг", "Контурная пластика и биоревитализация", "Миотерапия", "Лечение акне (проблемной кожи)", "Лечение гипергидроза", "Уход за телом"],
+    "text": "",
+    "image": ""
+  },
+  { "id": "hardware", "title": "Аппаратная косметология", "featured": false, "options": [], "text": "", "image": "" },
+  { "id": "inject", "title": "Инъекции красоты", "featured": false, "options": [], "text": "", "image": "" },
+  { "id": "figure", "title": "Коррекция фигуры", "featured": false, "options": [], "text": "", "image": "" },
+  { "id": "nails", "title": "Ногтевая студия", "featured": true, "options": ["Маникюр", "Педикюр", "Маникюр + педикюр"], "text": "", "image": "" },
+  { "id": "massage", "title": "Массаж", "featured": false, "options": [], "text": "", "image": "" },
+  { "id": "tan", "title": "Студия загара", "featured": false, "options": [], "text": "", "image": "" },
+  { "id": "hair", "title": "Парикмахерский зал", "featured": true, "options": ["Окрашивание", "Стрижка", "Окрашивание + стрижка"], "text": "", "image": "" },
+  { "id": "vip", "title": "VIP-зал", "featured": true, "options": ["Окрашивание", "Стрижка", "Окрашивание + стрижка"], "text": "", "image": "" },
+  { "id": "men", "title": "Для мужчин", "featured": false, "options": [], "text": "", "image": "" },
+  { "id": "gift", "title": "Подарочные сертификаты", "featured": false, "options": [], "text": "", "image": "" }
+]

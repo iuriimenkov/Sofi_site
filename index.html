@@ -5,145 +5,91 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Мастерская красоты «Софи» — Нижний Новгород, Большая Покровская, 71А</title>
   <meta name="description" content="Мастерская красоты «Софи» в центре Нижнего Новгорода: косметология, ногтевая студия, массаж, студия загара, парикмахерский зал и VIP-зал. Большая Покровская, 71А, 3 этаж. С 9:00 до 21:00.">
-  <meta name="theme-color" content="#5e1a26">
+  <meta name="theme-color" content="#6e1f2c">
+  <link rel="icon" href="logo-wine.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&family=Marck+Script&display=swap" rel="stylesheet">
-  <link rel="icon" href="logo-wine.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <header class="header">
-    <div class="container header__inner">
-      <a href="#top" class="logo" aria-label="Мастерская красоты «Софи»">
-        <img src="logo-wine.svg" alt="Мастерская красоты «Софи»" class="logo__img">
-      </a>
-      <nav class="nav" id="nav">
-        <a href="#about">О салоне</a>
-        <a href="#services">Услуги</a>
-        <a href="#prices">Цены и акции</a>
-        <a href="#reviews">Отзывы</a>
-        <a href="#career">Вакансии</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
-      <div class="header__right">
-        <a class="header__phone js-phone" data-i="0"></a>
-        <button type="button" class="btn btn--small" data-open="choose">Записаться</button>
-        <button type="button" class="burger" aria-label="Меню" aria-controls="nav"><span></span><span></span></button>
+  <!-- Шапка: логотип по центру, как на старом сайте -->
+  <header class="top">
+    <div class="wrap top__inner">
+      <div class="top__left">
+        <a class="top__phone js-phone" data-i="0"></a>
+        <a class="top__phone top__phone--second js-phone" data-i="1"></a>
       </div>
+      <a href="#home" class="top__logo" aria-label="Мастерская красоты «Софи» — на главную">
+        <img src="logo-wine.svg" alt="Мастерская красоты «Софи»">
+      </a>
+      <div class="top__right">
+        <span class="top__hours">Б. Покровская, 71А · с 9:00 до 21:00</span>
+        <button type="button" class="btn btn--small" data-open="choose">Записаться</button>
+      </div>
+      <button type="button" class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
+
+    <nav class="menu" aria-label="Главное меню">
+      <div class="wrap">
+        <ul class="menu__list">
+          <li><a href="#home" data-nav="home">Главная</a></li>
+          <li><a href="#about" data-nav="about">О салоне</a></li>
+          <li><a href="#services" data-nav="services">Услуги</a></li>
+          <li><a href="#prices" data-nav="prices">Цены</a></li>
+          <li><a href="#promos" data-nav="promos">Акции</a></li>
+          <li><a href="#reviews" data-nav="reviews">Отзывы</a></li>
+          <li><a href="#contacts" data-nav="contacts">Контакты</a></li>
+        </ul>
+        <!-- На телефоне здесь же список услуг -->
+        <div class="menu__services">
+          <p class="menu__label">Услуги</p>
+          <ul class="js-services-list"></ul>
+        </div>
+      </div>
+    </nav>
   </header>
 
-  <main id="top">
-
-    <!-- Главный экран -->
-    <section class="hero">
-      <div class="container hero__inner">
-        <h1 class="hero__logo">
-          <img src="logo-wine.svg" alt="Мастерская красоты «Софи»">
-        </h1>
-        <p class="hero__text">Косметология, ногти, массаж, загар и&nbsp;парикмахерский зал — в&nbsp;самом центре Нижнего Новгорода.</p>
-        <div class="hero__actions">
-          <button type="button" class="btn" data-open="choose">Записаться</button>
-          <a class="btn btn--ghost js-phone-btn" data-i="0">Позвонить</a>
-        </div>
-        <ul class="hero__facts">
-          <li><span>Адрес</span>Б. Покровская, 71А, 3&nbsp;этаж</li>
-          <li><span>Часы работы</span>с 9:00 до 21:00</li>
-          <li><span>Телефон</span><a class="js-phone" data-i="0"></a></li>
-        </ul>
+  <!-- Основная часть: слева услуги, справа содержимое -->
+  <div class="wrap layout">
+    <aside class="side" aria-label="Услуги">
+      <ul class="side__list js-services-list"></ul>
+      <button type="button" class="btn btn--block" data-open="choose">Записаться онлайн</button>
+      <div class="side__contacts">
+        <p class="side__label">Телефоны</p>
+        <div class="js-phones"></div>
+        <p class="side__label">Часы работы</p>
+        <p>с 9:00 до 21:00</p>
       </div>
-    </section>
+    </aside>
 
-    <!-- О салоне -->
-    <section class="section" id="about">
-      <div class="container about">
-        <h2 class="section__title">О салоне</h2>
-        <div class="about__text">
-          <p>«Софи» — мастерская красоты на Большой Покровской. Под одной крышей — врачебная и&nbsp;эстетическая косметология, ногтевая студия, массаж, студия загара, парикмахерский зал и&nbsp;отдельный VIP-зал.</p>
-          <p>Выберите услугу ниже и&nbsp;оставьте заявку — администратор свяжется с&nbsp;вами и&nbsp;подберёт удобное время.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Услуги -->
-    <section class="section section--tint" id="services">
-      <div class="container">
-        <h2 class="section__title">Услуги</h2>
-        <p class="section__lead">Нажмите на направление, чтобы записаться.</p>
-        <div class="services" id="services-grid"></div>
-      </div>
-    </section>
-
-    <!-- Цены и акции -->
-    <section class="section" id="prices">
-      <div class="container band">
-        <div>
-          <h2 class="section__title">Цены и акции</h2>
-          <p class="section__lead">Стоимость зависит от услуги и&nbsp;мастера. Актуальные цены и&nbsp;акции подскажет администратор.</p>
-        </div>
-        <div class="band__actions">
-          <a class="btn js-phone-btn" data-i="0">Узнать цену</a>
-          <button type="button" class="btn btn--outline" data-open="gift">Подарочный сертификат</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Отзывы -->
-    <section class="section section--gold" id="reviews">
-      <div class="container reviews">
-        <p class="reviews__quote" aria-hidden="true">“</p>
-        <h2 class="section__title">Отзывы</h2>
-        <p class="section__lead">Почитайте, что пишут о нас гости, и&nbsp;оставьте свой отзыв на&nbsp;Яндекс Картах.</p>
-        <a class="btn js-reviews" target="_blank" rel="noopener">Читать отзывы</a>
-      </div>
-    </section>
-
-    <!-- Вакансии -->
-    <section class="section" id="career">
-      <div class="container band">
-        <div>
-          <h2 class="section__title">Работа в «Софи»</h2>
-          <p class="section__lead">Ищем мастеров в&nbsp;команду. Оставьте отклик — расскажем об&nbsp;условиях.</p>
-        </div>
-        <div class="band__actions">
-          <button type="button" class="btn" data-open="career">Откликнуться</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Контакты -->
-    <section class="section section--wine" id="contacts">
-      <div class="container contacts">
-        <div class="contacts__info">
-          <h2 class="section__title">Контакты</h2>
-          <dl class="contacts__list">
-            <dt>Адрес</dt>
-            <dd>Нижний Новгород,<br>Большая Покровская, 71А, 3&nbsp;этаж</dd>
-            <dt>Часы работы</dt>
-            <dd>с 9:00 до 21:00</dd>
-            <dt>Телефоны</dt>
-            <dd class="js-phones"></dd>
-            <dt>Почта</dt>
-            <dd><a class="js-email"></a></dd>
-          </dl>
-          <a class="btn btn--gold js-map" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
-        </div>
-        <div class="contacts__map">
-          <iframe src="https://yandex.ru/map-widget/v1/org/sofi/1091689280/" title="«Софи» на карте" loading="lazy" allowfullscreen></iframe>
-        </div>
-      </div>
-    </section>
-
-  </main>
+    <main class="content" id="content" tabindex="-1">
+      <p class="content__loading">Загрузка…</p>
+    </main>
+  </div>
 
   <footer class="footer">
-    <div class="container footer__inner">
-      <img src="logo-gold.svg" alt="Мастерская красоты «Софи»" class="logo__img logo__img--footer">
-      <span>Б. Покровская, 71А, 3 этаж · с 9:00 до 21:00</span>
+    <div class="wrap footer__inner">
+      <img src="logo-gold.svg" alt="Мастерская красоты «Софи»" class="footer__logo">
+      <div class="footer__info">
+        <p>Нижний Новгород, Большая Покровская, 71А, 3 этаж</p>
+        <p>Часы работы: с 9:00 до 21:00</p>
+        <p class="js-phones-inline"></p>
+        <p><a class="js-email"></a></p>
+      </div>
+    </div>
+    <div class="wrap footer__bottom">
+      <span>© Мастерская красоты «Софи»</span>
+      <a class="footer__admin js-admin" target="_blank" rel="noopener">войти как администратор</a>
     </div>
   </footer>
+
+  <!-- Панель записи внизу экрана на телефоне -->
+  <div class="mobile-cta">
+    <a class="btn btn--ghost js-phone-btn" data-i="0">Позвонить</a>
+    <button type="button" class="btn" data-open="choose">Записаться</button>
+  </div>
 
   <!-- Окно записи -->
   <div class="modal" id="modal" hidden>

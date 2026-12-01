@@ -1,0 +1,82 @@
+# Настройки админки Pages CMS (https://app.pagescms.org).
+# Здесь описано, какие разделы сайта можно редактировать и какие поля у них есть.
+
+media:
+  input: images
+  output: images
+
+content:
+  - name: pages
+    label: Тексты страниц
+    type: file
+    path: content/pages.json
+    format: json
+    fields:
+      - { name: home_title, label: "Главная — заголовок", type: string }
+      - { name: home, label: "Главная — текст", type: rich-text }
+      - { name: about, label: "О салоне", type: rich-text }
+      - { name: prices, label: "Цены — текст над таблицей", type: rich-text }
+      - { name: promos, label: "Акции — общий текст", type: rich-text }
+      - { name: certificates, label: "Подарочные сертификаты", type: rich-text }
+      - { name: career, label: "Вакансии", type: rich-text }
+      - { name: partners, label: "Партнёры (пусто — раздел скрыт)", type: rich-text }
+
+  - name: services
+    label: Услуги (меню слева)
+    type: file
+    path: content/services.json
+    format: json
+    list: true
+    fields:
+      - { name: id, label: "Код раздела (латиницей, не менять)", type: string }
+      - { name: title, label: "Название", type: string }
+      - { name: featured, label: "Показывать на главной", type: boolean }
+      - { name: options, label: "Варианты для записи", type: string, list: true }
+      - { name: text, label: "Описание", type: rich-text }
+      - { name: image, label: "Фото", type: image }
+
+  - name: prices
+    label: Цены
+    type: file
+    path: content/prices.json
+    format: json
+    list: true
+    fields:
+      - { name: group, label: "Раздел (например, Ногтевая студия)", type: string }
+      - { name: name, label: "Услуга", type: string }
+      - { name: price, label: "Цена (например, от 1500 ₽)", type: string }
+
+  - name: promos
+    label: Акции
+    type: file
+    path: content/promos.json
+    format: json
+    list: true
+    fields:
+      - { name: title, label: "Название акции", type: string }
+      - { name: text, label: "Описание", type: rich-text }
+      - { name: image, label: "Картинка", type: image }
+      - { name: hidden, label: "Скрыть с сайта", type: boolean }
+
+  - name: reviews
+    label: Отзывы
+    type: file
+    path: content/reviews.json
+    format: json
+    list: true
+    fields:
+      - { name: name, label: "Имя", type: string }
+      - { name: date, label: "Дата", type: string }
+      - { name: text, label: "Отзыв", type: text }
+      - { name: hidden, label: "Скрыть с сайта", type: boolean }
+
+  - name: gallery
+    label: Фотогалерея
+    type: file
+    path: content/gallery.json
+    format: json
+    list: true
+    fields:
+      - { name: image, label: "Фото", type: image }
+      - { name: caption, label: "Подпись (необязательно)", type: string }
+      - { name: hidden, label: "Скрыть с сайта", type: boolean }
