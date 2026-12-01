@@ -293,6 +293,7 @@ img { max-width: 100%; }
   .menu__services ul { list-style: none; }
   .menu__services a { display: block; padding: 9px 0; font-size: 15px; color: var(--ink); }
   .menu__services a.is-active { color: var(--wine); font-weight: 600; }
+  .menu__services a.menu__admin { display: inline-block; margin-top: 14px; padding: 8px 0; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 
   .layout { grid-template-columns: 1fr; padding: 16px 12px 30px; }
   .side { display: none; }
@@ -316,6 +317,7 @@ img { max-width: 100%; }
     border-top: 1px solid var(--line);
   }
   .mobile-cta .btn { flex: 1; padding: 13px 10px; }
+  .top.is-menu ~ .mobile-cta { display: none; }
 
   .modal { align-items: flex-end; padding: 0; }
   .modal__box { border-radius: 22px 22px 0 0; max-height: 92vh; padding: 32px 18px 24px; }
