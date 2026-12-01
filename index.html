@@ -25,7 +25,7 @@
         <img src="logo-wine.svg" alt="Мастерская красоты «Софи»">
       </a>
       <div class="top__right">
-        <span class="top__hours">Б. Покровская, 71А · с 9:00 до 21:00</span>
+        <span class="top__hours">Б. Покровская, 71А · <span class="js-hours">с 9:00 до 21:00</span></span>
         <button type="button" class="btn btn--small" data-open="choose">Записаться</button>
       </div>
       <button type="button" class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -46,7 +46,7 @@
         <div class="menu__services">
           <p class="menu__label">Услуги</p>
           <ul class="js-services-list"></ul>
-          <a class="menu__admin js-admin" target="_blank" rel="noopener">войти как администратор</a>
+          <a class="menu__admin" href="admin.html">войти как администратор</a>
         </div>
       </div>
     </nav>
@@ -61,7 +61,7 @@
         <p class="side__label">Телефоны</p>
         <div class="js-phones"></div>
         <p class="side__label">Часы работы</p>
-        <p>с 9:00 до 21:00</p>
+        <p class="js-hours">с 9:00 до 21:00</p>
       </div>
     </aside>
 
@@ -75,14 +75,14 @@
       <img src="logo-gold.svg" alt="Мастерская красоты «Софи»" class="footer__logo">
       <div class="footer__info">
         <p>Нижний Новгород, Большая Покровская, 71А, 3 этаж</p>
-        <p>Часы работы: с 9:00 до 21:00</p>
+        <p>Часы работы: <span class="js-hours">с 9:00 до 21:00</span></p>
         <p class="js-phones-inline"></p>
         <p><a class="js-email"></a></p>
       </div>
     </div>
     <div class="wrap footer__bottom">
       <span>© Мастерская красоты «Софи»</span>
-      <a class="footer__admin js-admin" target="_blank" rel="noopener">войти как администратор</a>
+      <a class="footer__admin" href="admin.html">войти как администратор</a>
     </div>
   </footer>
 

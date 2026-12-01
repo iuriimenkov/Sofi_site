@@ -1,5 +1,6 @@
 /*
- * Контакты мастерской красоты «Софи» — все телефоны и почта сайта меняются только здесь.
+ * Контакты по умолчанию. Телефоны, почту, часы и мессенджеры удобнее менять в админке
+ * (вкладка «Контакты») — они сохраняются в content/settings.json и важнее этого файла.
  *
  * display — как номер показывается на сайте
  * tel     — номер для звонка: только + и цифры
@@ -27,6 +28,6 @@ window.SOFI = {
   mapUrl: "https://yandex.ru/maps/org/sofi/1091689280?si=3yv9qwzgn5ad5eufneq0ejkxfc",
   reviewsUrl: "https://yandex.ru/maps/org/sofi/1091689280/reviews/",
 
-  // Ссылка «войти как администратор» внизу сайта — админка Pages CMS (вход через GitHub)
-  adminUrl: "https://app.pagescms.org/"
+  // Где хранится сайт: сюда админка сохраняет изменения
+  github: { owner: "iuriimenkov", repo: "Sofi_site", branch: "main" }
 };

@@ -4,7 +4,7 @@
 (function () {
   var S = window.SOFI || {};
   var phones = S.phones || [];
-  var DATA = { pages: {}, services: [], prices: [], promos: [], reviews: [], gallery: [] };
+  var DATA = { pages: {}, services: [], prices: [], promos: [], reviews: [], gallery: [], settings: null };
 
   var CAREER_OPTIONS = ["Парикмахер", "Мастер маникюра и педикюра", "Косметолог", "Массажист", "Администратор", "Другое"];
 
@@ -49,6 +49,26 @@
       .catch(function () {});
   }
 
+  // Номер для звонка из того, как он записан: 8 (902) … → +7902…
+  function telOf(display) {
+    var d = String(display || "").replace(/\D/g, "");
+    if (d.length === 11 && d[0] === "8") d = "7" + d.slice(1);
+    if (d.length === 10) d = "7" + d;
+    return d ? "+" + d : "";
+  }
+  // Контакты из админки (content/settings.json) важнее config.js
+  function applySettings() {
+    var st = DATA.settings;
+    if (!st) return;
+    if (st.phones && st.phones.length) {
+      phones = st.phones.filter(Boolean).map(function (p) { return { display: p, tel: telOf(p) }; });
+      S.phones = phones;
+    }
+    ["email", "hours", "telegram"].forEach(function (k) { if (k in st) S[k] = st[k]; });
+    if ("whatsapp" in st) S.whatsapp = String(st.whatsapp || "").replace(/\D/g, "").replace(/^8(\d{10})$/, "7$1");
+    S.telegram = String(S.telegram || "").replace(/^@/, "");
+  }
+
   // ---------- Постоянные части страницы ----------
   function fillStatic() {
     document.querySelectorAll(".js-phone").forEach(function (el) {
@@ -63,7 +83,7 @@
     document.querySelectorAll(".js-email").forEach(function (el) {
       if (S.email) { el.href = "mailto:" + S.email; el.textContent = S.email; }
     });
-    document.querySelectorAll(".js-admin").forEach(function (el) { el.href = S.adminUrl || "#"; });
+    document.querySelectorAll(".js-hours").forEach(function (el) { if (S.hours) el.textContent = S.hours; });
     var list = DATA.services.map(function (s) {
       return '<li><a href="#service-' + esc(s.id) + '" data-nav="service-' + esc(s.id) + '">' + esc(s.title) + "</a></li>";
     }).join("");
@@ -395,7 +415,9 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeModal(); });
 
   // ---------- Запуск ----------
-  Promise.all(["pages", "services", "prices", "promos", "reviews", "gallery"].map(load)).then(function () {
+  Promise.all(["pages", "services", "prices", "promos", "reviews", "gallery", "settings"].map(load)).then(function () {
+    applySettings();
+    DATA.services = visible(DATA.services);
     fillStatic();
     render();
     window.addEventListener("hashchange", render);

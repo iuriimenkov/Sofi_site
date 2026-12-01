@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Администратор — мастерская красоты «Софи»</title>
+  <link rel="icon" href="logo-wine.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+
+  <header class="a-top">
+    <div class="wrap a-top__inner">
+      <a href="./" class="a-top__logo" aria-label="На сайт"><img src="logo-wine.svg" alt="«Софи»"></a>
+      <span class="a-top__title">Панель администратора</span>
+      <div class="a-top__right">
+        <a href="./" class="a-link">Открыть сайт</a>
+        <button type="button" class="a-link" id="logout" hidden>Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap a-main" id="app">
+    <p class="a-muted">Загрузка…</p>
+  </main>
+
+  <div class="a-toast" id="toast" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
